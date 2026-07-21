@@ -184,7 +184,8 @@ def main():
     print(fun_facts_about_my_state)
     bordering_states = get_bordering_states(target_state, state_hash)
     print(bordering_states)
-    fun_facts_about_bordering_states = [] # implement this as well!
+    fun_facts_about_bordering_states = [get_bordering_states(state.abbr, state_hash) for state in bordering_states]
+    print(fun_facts_about_bordering_states)
 
 
 if __name__ == "__main__":
