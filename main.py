@@ -180,7 +180,8 @@ def main():
     bordering_states = get_bordering_states(target_state, states)
     print(bordering_states)
     
-    fun_facts_about_bordering_states = [] # implement this as well!
+    fun_facts_about_bordering_states = [get_fun_facts(state.abbr, states) for state in bordering_states]
+    print(fun_facts_about_bordering_states)
 
 
 if __name__ == "__main__":
