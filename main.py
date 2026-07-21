@@ -134,11 +134,23 @@ def map_dict_to_state(data: dict) -> State:
     )
 
 
-def get_bordering_states(stateId: str, states: list[State]) -> list[State]:
-    raise NotImplementedError("Need to implement this")
+# We change our expectation from a list of states to a dict<str, State> so we
+# can O(1) get the item at the ID instead of needing to find it
+def get_bordering_states(stateId: str, states: dict[str, State]) -> list[State] | None:
+    state = states.get(stateId, None)
+    if not state:
+        return state
+    
+    return [states.get(id) for id in state.borders]
 
-def get_fun_facts(stateId: str, states: list[State]) -> list[str]:
-    raise NotImplementedError("Need to implement this")
+def get_fun_facts(stateId: str, states: dict[str, State]) -> list[str] | None:
+    state = states.get(stateId, None)
+
+    if not state:
+        return state
+    
+    return state.facts
+    
 
 def main():
     #
@@ -161,12 +173,17 @@ def main():
 
     # print(states)
 
+    # Make it into a dict!
+    state_hash = {state.abbr: state for state in states}
+
     #
     # What do we want to be able to do?
     #
     target_state = "TN" # abbr is the Unique ID that we care about
-    fun_facts_about_my_state = get_fun_facts(target_state, states)
-    bordering_states = get_bordering_states(target_state, states)
+    fun_facts_about_my_state = get_fun_facts(target_state, state_hash)
+    print(fun_facts_about_my_state)
+    bordering_states = get_bordering_states(target_state, state_hash)
+    print(bordering_states)
     fun_facts_about_bordering_states = [] # implement this as well!
 
 
