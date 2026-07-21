@@ -183,6 +183,5 @@ def main():
     fun_facts_about_bordering_states = [] # implement this as well!
 
 
-
 if __name__ == "__main__":
     main()
