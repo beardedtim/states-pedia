@@ -134,11 +134,19 @@ def map_dict_to_state(data: dict) -> State:
     )
 
 
+def get_state_from_list(stateId: str, states: list[State]) -> State:
+    return next((state for state in states if state.abbr == stateId), None)
+    
+
 def get_bordering_states(stateId: str, states: list[State]) -> list[State]:
-    raise NotImplementedError("Need to implement this")
+    state = get_state_from_list(stateId=stateId, states=states)
+
+    return [get_state_from_list(stateId=id, states=states) for id in state.borders]
 
 def get_fun_facts(stateId: str, states: list[State]) -> list[str]:
-    raise NotImplementedError("Need to implement this")
+    state = get_state_from_list(stateId=stateId, states=states)
+
+    return state.facts
 
 def main():
     #
@@ -155,7 +163,7 @@ def main():
         # and append onto the list 
         states.append(map_dict_to_state(data))
     # print(states)
-    
+
     # Or you can get fancy
     states = [map_dict_to_state(data) for data in dict_list]
 
@@ -165,8 +173,13 @@ def main():
     # What do we want to be able to do?
     #
     target_state = "TN" # abbr is the Unique ID that we care about
+    
     fun_facts_about_my_state = get_fun_facts(target_state, states)
+    print(fun_facts_about_my_state)
+    
     bordering_states = get_bordering_states(target_state, states)
+    print(bordering_states)
+    
     fun_facts_about_bordering_states = [] # implement this as well!
 
 
